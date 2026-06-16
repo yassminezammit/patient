@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion Hôpital</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="navbar">
+        <div class="logo"><h1>Gestion Hôpital</h1></div>
+        <div class="nav-btns">
+            <button id="btn_patients" class="tab active" onclick="switchTab('patients')">Patients</button>
+            <button id="btn_medicaments" class="tab" onclick="switchTab('medicaments')">Médicaments</button>
+            <button id="btn_tableau" class="tab" onclick="switchTab('tableau')">Tableau complet</button>
+        </div>
+    </div>
+
+    <!-- SECTION PATIENTS -->
+    <div class="main" id="section_patients">
+        <div class="tableau">
+            <h2>Liste des patients</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nom</th>
+                        <th>Prénom</th>
+                        <th>Age</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="tbody_patients"></tbody>
+            </table>
+        </div>
+
+        <div class="formulaire">
+            <h2 id="titre_patient">Ajouter un patient</h2>
+            <form id="form_patient">
+                <label>Nom</label>
+                <input type="text" id="nom" placeholder="Nom">
+
+                <label>Prénom</label>
+                <input type="text" id="prenom" placeholder="Prénom">
+
+                <label>Age</label>
+                <input type="number" id="age" placeholder="Age">
+
+                <button type="submit" id="btn_ajout_patient">Ajouter</button>
+                <button type="button" id="btn_annuler_patient" style="display:none;" onclick="resetFormulairePatient()">Annuler</button>
+                <button type="reset">Effacer</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- SECTION MEDICAMENTS -->
+    <div class="main" id="section_medicaments" style="display:none;">
+        <div class="tableau">
+            <h2>Liste des médicaments</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Patient</th>
+                        <th>Médicament</th>
+                        <th>Dose</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="tbody_medicaments"></tbody>
+            </table>
+        </div>
+
+        <div class="formulaire">
+            <h2 id="titre_medicament">Ajouter un médicament</h2>
+            <form id="form_medicament">
+                <label>Patient</label>
+                <select id="patient_id"></select>
+
+                <label>Médicament</label>
+                <input type="text" id="nom_medicament" placeholder="Nom du médicament">
+
+                <label>Dose</label>
+                <input type="text" id="dose" placeholder="ex: 500mg">
+
+                <button type="submit" id="btn_ajout_medicament">Ajouter</button>
+                <button type="button" id="btn_annuler_medicament" style="display:none;" onclick="resetFormulaireMedicament()">Annuler</button>
+                <button type="reset">Effacer</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- SECTION TABLEAU COMPLET -->
+    <div class="main" id="section_tableau" style="display:none;">
+        <div class="tableau">
+            <h2>Tableau complet</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nom</th>
+                        <th>Prénom</th>
+                        <th>Age</th>
+                        <th>Médicament</th>
+                        <th>Dose</th>
+                    </tr>
+                </thead>
+                <tbody id="tbody_tableau"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="footer">gestion-hopital · Polytech Dijon</div>
+
+    <script src="script.js"></script>
+</body>
+</html>
